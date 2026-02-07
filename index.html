@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Попутный Груз - Сервис доставки</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚚 Попутный Груз</h1>
+            <p>Сервис попутных грузоперевозок</p>
+        </header>
+
+        <div class="role-selector">
+            <button class="role-btn active" data-role="sender">Отправитель</button>
+            <button class="role-btn" data-role="driver">Водитель</button>
+            <button class="role-btn" data-role="operator">Оператор</button>
+        </div>
+
+        <!-- Отправитель -->
+        <div id="sender-view" class="view active">
+            <div class="card">
+                <h2>Создать заявку</h2>
+                <form id="sender-form">
+                    <input type="text" placeholder="Откуда" required>
+                    <input type="text" placeholder="Куда" required>
+                    <input type="date" required>
+                    <select required>
+                        <option value="">Тип груза</option>
+                        <option>Мебель</option>
+                        <option>Бытовая техника</option>
+                        <option>Стройматериалы</option>
+                        <option>Продукты</option>
+                        <option>Другое</option>
+                    </select>
+                    <input type="number" placeholder="Вес (кг)" required>
+                    <input type="number" placeholder="Объём (м³)">
+                    <textarea placeholder="Комментарий"></textarea>
+                    <button type="submit" class="btn-primary">Отправить заявку</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Мои заявки</h3>
+                <div class="order-list">
+                    <div class="order-item">
+                        <div class="order-header">
+                            <span class="order-route">Якутск → Нерюнгри</span>
+                            <span class="status status-new">Новая</span>
+                        </div>
+                        <div class="order-details">
+                            <p>Мебель, 150 кг</p>
+                            <p>15.01.2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Водитель -->
+        <div id="driver-view" class="view">
+            <div class="card">
+                <h2>Мой профиль</h2>
+                <form id="driver-form">
+                    <input type="text" placeholder="ФИО" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <select required>
+                        <option value="">Тип транспорта</option>
+                        <option>Борт</option>
+                        <option>Фургон</option>
+                        <option>Тент</option>
+                        <option>Рефрижератор</option>
+                    </select>
+                    <input type="number" placeholder="Грузоподъёмность (кг)" required>
+                    <input type="number" placeholder="Объём кузова (м³)">
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Предложения</h3>
+                <div class="offer-list">
+                    <div class="offer-item">
+                        <div class="offer-header">
+                            <span class="offer-route">Якутск → Нерюнгри</span>
+                            <span class="offer-price">15 000 ₽</span>
+                        </div>
+                        <div class="offer-details">
+                            <p>Мебель, 150 кг, 2 м³</p>
+                            <p>Дата: 15.01.2024</p>
+                        </div>
+                        <div class="offer-actions">
+                            <button class="btn-success">Принять</button>
+                            <button class="btn-secondary">Отклонить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Оператор -->
+        <div id="operator-view" class="view">
+            <div class="stats">
+                <div class="stat-card">
+                    <h4>Новые заявки</h4>
+                    <p class="stat-number">5</p>
+                </div>
+                <div class="stat-card">
+                    <h4>В работе</h4>
+                    <p class="stat-number">12</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Водителей</h4>
+                    <p class="stat-number">23</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Заявки</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Маршрут</th>
+                            <th>Груз</th>
+                            <th>Дата</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>Якутск → Нерюнгри</td>
+                            <td>Мебель, 150 кг</td>
+                            <td>15.01.2024</td>
+                            <td><span class="status status-new">Новая</span></td>
+                            <td><button class="btn-small">Назначить</button></td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td>Нерюнгри → Якутск</td>
+                            <td>Техника, 80 кг</td>
+                            <td>16.01.2024</td>
+                            <td><span class="status status-progress">В работе</span></td>
+                            <td><button class="btn-small">Детали</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Водители</h3>
+                <div class="driver-list">
+                    <div class="driver-card">
+                        <h4>Иванов И.И.</h4>
+                        <p>Фургон, 1500 кг</p>
+                        <p>Маршрут: Якутск ↔ Нерюнгри</p>
+                        <span class="status status-active">Активен</span>
+                    </div>
+                    <div class="driver-card">
+                        <h4>Петров П.П.</h4>
+                        <p>Борт, 3000 кг</p>
+                        <p>Маршрут: Якутск ↔ Мирный</p>
+                        <span class="status status-active">Активен</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
